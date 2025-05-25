@@ -2,24 +2,26 @@ In the Java ecosystem, JAR (Java ARchive) files are the standard packaging forma
 
 This article breaks down the most common types of JARs, their purposes, and how they're typically built.
 
----
+***
 
 ## 1. Plain JAR (Library JAR)
 
-**Description**:  
+### Description:  
 A plain or "vanilla" JAR contains compiled `.class` files and sometimes `META-INF` metadata, but **no external dependencies**.
 
-**Contents**:
+### Contents:
 ```swift
 /com/example/MyClass.class
 /META-INF/MANIFEST.MF
 ```
-**Use Case:**
+### Use Case:
 * Reusable libraries to be consumed by other applications or services.
-**How To Build (Maven):
+### How To Build (Maven):
 ```xml
 <packaging>jar</packaging>
+
 ```
+
 ***
 
 ## 2. Test JAR
@@ -42,23 +44,11 @@ Sharing test utilities or base test classes across modules.
 </plugin>
 ```
 
+***
 
-### How to build (Maven plugin):
-```xml
-<plugin>
-  <groupId>org.apache.maven.plugins</groupId>
-  <artifactId>maven-jar-plugin</artifactId>
-  <executions>
-    <execution>
-      <goals><goal>test-jar</goal></goals>
-    </execution>
-  </executions>
-</plugin>
-```
 ## 3. Executable JAR
 ### Description:
 Includes a `Main-Class` entry in `MANIFEST.MF`, enabling it to be executed directly with `java -jar`.
-
 
 ### Example MANIFEST
 ```css
@@ -85,6 +75,7 @@ Main-Class: com.example.MainApplication
   </plugins>
 </build>
 ```
+
 ***
 
 ##4. Far JAR / Uber JAR
@@ -112,6 +103,7 @@ Bundles the application’s classes plus all dependencies into one big JAR file.
   </executions>
 </plugin>
 ```
+
 ***
 
 ## 5. Multi-Module JARs
@@ -119,6 +111,7 @@ Bundles the application’s classes plus all dependencies into one big JAR file.
 Produced in multi-module Maven projects. Each module generates its own JAR (or WAR), but they may depend on each other.
 ### Use Case
 * Modular architecture with shared code (e.g., `core`, `api`, `service`)
+
 ***
 
 ## 6. Source JAR
@@ -137,7 +130,9 @@ Includes the original `.java` files instead of `.class` files. Helpful for IDE i
   </executions>
 </plugin>
 ```
+
 ***
+
 ## 7. Javadoc JAR
 ### Description
 Bundles the generated Javadoc HTML files.
