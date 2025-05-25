@@ -1,4 +1,4 @@
-## Modeling Composition in OpenAPI
+## Composition
 Generated models will reside in whatever package is defined in the input specification configuration section. You may also :
 ```xml
 <modelPackage>org.example.model</modelPackage>
@@ -42,7 +42,7 @@ public class Order {
 * `@Valid`: Enables validation of nested objects
 * `@JsonProperty`: Jackson annotation for JSON mapping
 
-## Modeling Inheritance in OpenAPI
+## Inheritance
 
 ### OpenAPI Definition (Polymorphism)
 ```yml
