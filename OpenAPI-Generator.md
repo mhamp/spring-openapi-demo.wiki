@@ -1,1 +1,1 @@
-Useful things you should know about the OpenApi specification.
+This guide covers advanced modeling techniques in OpenAPI with practical implementation details for Spring Boot applications, including package structures, annotations, code generation configurations and other useful things you should know about the OpenApi specification.
